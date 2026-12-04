@@ -1,0 +1,135 @@
+/*
+ * Screen transitions in the style of iOS UINavigationController:
+ * the new screen slides in from the right, the previous one shifts a third to the left and dims;
+ * going back plays the same in reverse.
+ */
+.layer {
+  --nav-duration: 500ms;
+  --nav-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --nav-parallax: -30%;
+
+  position: absolute;
+  inset: 0;
+}
+
+.exit {
+  pointer-events: none;
+}
+
+/* Dimming of the screen that slides underneath */
+.pushExit::after,
+.popEnter::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+}
+
+/* Soft shadow along the left edge of the top screen */
+.pushEnter,
+.popExit {
+  z-index: 2;
+  clip-path: inset(0 0 0 -32px) !important;
+  box-shadow: -6px 0 24px rgba(0, 0, 0, 0.12);
+}
+
+.pushEnter {
+  animation: slide-in var(--nav-duration) var(--nav-ease) both;
+}
+
+.pushExit {
+  z-index: 1;
+  animation: slide-under var(--nav-duration) var(--nav-ease) both;
+}
+
+.pushExit::after {
+  animation: dim-in var(--nav-duration) var(--nav-ease) both;
+}
+
+.popExit {
+  animation: slide-out var(--nav-duration) var(--nav-ease) both;
+}
+
+.popEnter {
+  z-index: 1;
+  animation: slide-back var(--nav-duration) var(--nav-ease) both;
+}
+
+.popEnter::after {
+  animation: dim-out var(--nav-duration) var(--nav-ease) both;
+}
+
+/* Same-level change (e.g. the chat after unlocking) */
+.fadeEnter {
+  z-index: 2;
+  animation: fade-in 300ms ease-out both;
+}
+
+.fadeExit {
+  z-index: 1;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-under {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(var(--nav-parallax));
+  }
+}
+
+@keyframes slide-out {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes slide-back {
+  from {
+    transform: translateX(var(--nav-parallax));
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes dim-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dim-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

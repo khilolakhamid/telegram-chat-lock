@@ -1,0 +1,28 @@
+.nav {
+  position: absolute;
+  inset: var(--header-top) 0 auto;
+  height: var(--header-control-size);
+  z-index: 20;
+}
+
+.back {
+  position: absolute;
+  left: var(--header-side-inset);
+  width: var(--header-control-size);
+  height: var(--header-control-size);
+}
+
+.backIcon {
+  width: 100%;
+  height: 100%;
+  color: var(--color-icon);
+}
+
+.title {
+  margin: 0;
+  text-align: center;
+  font-size: 17px;
+  line-height: var(--header-control-size);
+  font-weight: 600;
+  letter-spacing: -0.43px;
+}

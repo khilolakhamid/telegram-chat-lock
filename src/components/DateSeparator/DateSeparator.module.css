@@ -1,0 +1,17 @@
+.wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 9.6px;
+}
+
+.pill {
+  height: 21.67px;
+  padding: 0 7.2px;
+  border-radius: 10px;
+  background: var(--color-service-bubble);
+  color: var(--color-service-text);
+  font-size: 12.5px;
+  line-height: 21.67px;
+  font-weight: 500;
+  letter-spacing: -0.1px;
+}

@@ -1,0 +1,50 @@
+/* Capsule 351.67×62.67 pt (x 20.33, y 768.33); the selected tab is a grey 92.67×53.33 capsule */
+.wrap {
+  position: absolute;
+  left: 20.33px;
+  right: 21px;
+  bottom: 20.67px;
+  z-index: 30;
+}
+
+.bar {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  height: 62.67px;
+  padding: 0 8.9px;
+  align-items: center;
+  border-radius: 31.33px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.tab {
+  justify-self: center;
+  width: 92.67px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 53.33px;
+  border-radius: 26.67px;
+  color: var(--color-tab-inactive);
+  transition: background-color 150ms ease;
+}
+
+.active {
+  background: var(--color-tab-active-bg);
+  color: var(--color-accent-profile);
+}
+
+.iconSlot {
+  display: grid;
+  place-items: center;
+  height: 27px;
+  margin-top: 6.5px;
+}
+
+.label {
+  margin-top: 2.5px;
+  font-size: 10px;
+  line-height: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+}

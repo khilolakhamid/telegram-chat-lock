@@ -1,0 +1,48 @@
+.row {
+  display: flex;
+  align-items: center;
+  height: 57px;
+  margin: 0 16px;
+  padding: 0 16px 0 12px;
+  border-radius: 28.5px;
+  background: #ffffff;
+  color: inherit;
+  text-decoration: none;
+}
+
+.thumb {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  margin-left: 13.67px;
+}
+
+.name {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 17px;
+  line-height: 21px;
+  font-weight: 600;
+  letter-spacing: -0.43px;
+  color: var(--color-text-primary);
+}
+
+.meta {
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: -0.23px;
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

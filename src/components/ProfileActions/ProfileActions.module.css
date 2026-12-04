@@ -1,0 +1,41 @@
+.row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 33.5px 16px 0;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 58px;
+  border-radius: 15px;
+  background: #ffffff;
+  color: var(--color-accent-profile);
+  transition: background-color 120ms ease;
+}
+
+.tile:active {
+  background: #e5e5ea;
+}
+
+.iconSlot {
+  display: grid;
+  place-items: center;
+  height: 22px;
+  margin-top: 10px;
+}
+
+.label {
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 14px;
+  letter-spacing: 0;
+}
+
+/* Other buttons while the menu is open (≈35 % opacity) */
+.dimmed .iconSlot,
+.dimmed .label {
+  opacity: 0.35;
+}

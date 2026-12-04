@@ -1,0 +1,16 @@
+node_modules
+dist
+dist-ssr
+*.local
+*.tsbuildinfo
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Optional third-party artwork (see src/assets/local/README.md)
+src/assets/local/*
+!src/assets/local/README.md

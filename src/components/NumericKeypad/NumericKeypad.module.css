@@ -1,0 +1,81 @@
+/* Geometry from the reference: panel at y=555.67, keys 123.67×48 on a 129.67×54 grid */
+.panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 555.67px;
+  bottom: 0;
+  /* keys stay at y=582; the panel starts higher so the keys clear its rounded corners */
+  padding: 26.33px 5px 0;
+  border-radius: 40px 40px 0 0;
+  background: var(--color-keypad-bg);
+  z-index: 10;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 48px;
+  gap: 6px;
+}
+
+.key,
+.delete {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 8.5px;
+  color: var(--color-text-primary);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+/* on-screen keypad: no focus ring on tap */
+.key:focus,
+.delete:focus {
+  outline: none;
+}
+
+.key {
+  background: #ffffff;
+  transition: background-color 60ms ease;
+}
+
+.key:active {
+  background: var(--color-keypad-pressed);
+}
+
+.digit {
+  margin-top: 4px;
+  font-size: 25px;
+  line-height: 30px;
+  font-weight: 400;
+}
+
+.zero {
+  margin-top: 10px;
+}
+
+.letters {
+  margin-top: -4px;
+  font-size: 10px;
+  line-height: 12px;
+  font-weight: 600;
+  letter-spacing: 2.1px;
+  margin-right: -2.1px;
+}
+
+.delete {
+  justify-content: center;
+  transition: background-color 60ms ease;
+}
+
+.delete:active {
+  background: var(--color-keypad-pressed);
+}
+
+.deleteIcon {
+  width: 23.7px;
+  height: 20px;
+}

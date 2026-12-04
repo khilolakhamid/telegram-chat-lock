@@ -1,0 +1,25 @@
+.spoiler {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+/* The text sets the spoiler size but stays invisible */
+.text {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: transparent;
+  user-select: none;
+}
+
+.particles {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 100%;
+  /* particle colour matches the preview text */
+  color: var(--color-text-tertiary);
+  pointer-events: none;
+}

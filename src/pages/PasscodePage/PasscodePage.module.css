@@ -1,0 +1,65 @@
+/* Layout follows Telegram’s “Passcode Lock” screen (393×852 pt) */
+.page {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(
+    to bottom,
+    var(--color-profile-top) 0,
+    var(--color-profile-top) 90px,
+    var(--color-profile-bg) 125px
+  );
+  color: var(--color-text-primary);
+}
+
+.sticker {
+  /* centred where the illustration sits in the reference */
+  position: absolute;
+  top: 241px;
+  left: calc(50% - 92px);
+}
+
+.content {
+  position: absolute;
+  top: 460.5px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.heading {
+  margin: 0;
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: -0.43px;
+  color: var(--color-text-muted);
+}
+
+.description {
+  max-width: 329px;
+  margin: 15.7px 0 0;
+  text-align: center;
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: -0.24px;
+  color: var(--color-text-muted);
+}
+
+.action {
+  align-self: stretch;
+  height: 52px;
+  margin: 39.5px 16px 0;
+  border-radius: 26px;
+  background: #ffffff;
+  color: var(--color-accent-profile);
+  font-size: 17px;
+  letter-spacing: -0.43px;
+  transition: background-color 120ms ease;
+}
+
+.action:active {
+  background: #e5e5ea;
+}

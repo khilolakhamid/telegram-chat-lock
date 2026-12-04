@@ -1,0 +1,71 @@
+.header {
+  position: absolute;
+  inset: var(--header-top) 0 auto;
+  height: var(--header-control-size);
+  z-index: 20;
+}
+
+.back,
+.avatarButton {
+  position: absolute;
+  top: 0;
+  width: var(--header-control-size);
+  height: var(--header-control-size);
+}
+
+.back {
+  left: var(--header-side-inset);
+}
+
+.avatarButton {
+  right: var(--header-side-inset);
+}
+
+.backIcon {
+  width: 100%;
+  height: 100%;
+  color: var(--color-icon);
+}
+
+.titlePill {
+  position: absolute;
+  top: 0;
+  left: var(--header-title-inset);
+  right: var(--header-title-inset);
+  height: var(--header-control-size);
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  height: 21px;
+  margin-top: 3.3px;
+  margin-right: 2.6px;
+}
+
+.title {
+  font-family: var(--font-family-text);
+  font-size: 17px;
+  line-height: 21px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+
+.emojiStatus {
+  width: 15.5px;
+  height: 15.5px;
+  margin-left: 6.6px;
+  margin-top: -1px;
+}
+
+.status {
+  margin-top: -2.3px;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0;
+  color: var(--color-accent);
+}

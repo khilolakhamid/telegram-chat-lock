@@ -1,0 +1,21 @@
+/*
+ * All animated emoji in messages are 24 pt; negative vertical margins keep their line box at 19.5 pt,
+ * so the line and bubble heights do not change.
+ */
+.emoji {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  margin-block: -2.25px;
+  /* compensates for the animation’s built-in padding */
+  margin-inline-start: -1.35px;
+  vertical-align: -3.6px;
+}
+
+.emoji :global(svg) {
+  display: block;
+}
+
+.loading {
+  visibility: hidden;
+}
