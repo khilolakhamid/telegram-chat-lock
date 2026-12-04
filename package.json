@@ -1,5 +1,5 @@
 {
-  "name": "chatlock",
+  "name": "telegram-chat-lock",
   "version": "1.0.0",
   "private": true,
   "description": "Pixel-perfect iOS 26 (Liquid Glass) messenger prototype with a per-chat passcode lock, built with React, TypeScript and Vite.",

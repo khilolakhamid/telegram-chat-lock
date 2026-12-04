@@ -1,128 +1,117 @@
-<div align="center">
+# telegram-chat-lock
 
-# 🔒 ChatLock
+An interactive web prototype of a **Chat Passcode** feature for Telegram on iPhone: one conversation is protected
+with its own 6-digit code, and its last message is hidden in the chat list until the chat is unlocked.
 
-**A pixel-perfect iOS 26 messenger prototype with a per-chat passcode lock.**
+> **This is a demonstration interface, not the official Telegram app.** It is not affiliated with or endorsed by
+> Telegram. It only imitates the look of Telegram for iOS 26 (Liquid Glass) so the feature can be judged in a
+> realistic setting. No files or code from the Telegram app are included (see [Assets](#assets)).
 
-Built with React 19, TypeScript and Vite: Liquid Glass surfaces, native-feeling navigation and a Telegram-style spoiler that hides locked conversations.
+The screens are built at 1 : 1 scale from @3x reference screenshots: 393 × 852 pt, where 1 CSS px = 1 pt.
 
-[![CI](https://github.com/khilolakhamid/telegram-chat-lock/actions/workflows/ci.yml/badge.svg)](https://github.com/khilolakhamid/telegram-chat-lock/actions/workflows/ci.yml)
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+## Run it locally
 
-</div>
-
-<p align="center">
-  <img src="docs/screenshots/chat-list.png" width="200" alt="Chat list" />
-  <img src="docs/screenshots/chat.png" width="200" alt="Chat" />
-  <img src="docs/screenshots/profile.png" width="200" alt="Profile" />
-  <img src="docs/screenshots/chat-locked.png" width="200" alt="Chat Locked screen" />
-</p>
-
-## Overview
-
-ChatLock is a design prototype of a **Chat Passcode** feature for an iOS messenger: protect one conversation with its own 6-digit code. It recreates the iOS 26 interface at 1:1 scale (393 × 852 pt, 1 CSS px = 1 pt), measured from @3x reference screenshots, and runs in any modern browser — full screen on phones and inside a device frame on desktop.
-
-## Features
-
-- **Chat Passcode flow:** intro screen → enter code → re-enter code → settings. A mismatch shakes the dots and restarts the setup.
-- **Chat lock screen:** the protected chat opens only after the correct code. Every route into the chat, including browser history, goes through the lock.
-- **Hidden previews:** while a passcode is set, the last message in the chat list is covered by an animated particle spoiler (canvas).
-- **iOS 26 Liquid Glass:** translucent, blurred controls, progressive blur under the header and the composer, and an inset-grouped settings list.
-- **Native-style navigation:** push and pop slide transitions with parallax and dimming, plus a cross-fade between screens at the same level.
-- **Rich messages:** grouped bubbles with tails, animated Lottie (TGS) emoji, a PDF attachment and middle-truncated file names.
-- **Custom number pad:** works with taps and with a physical keyboard (0–9, Backspace).
-- **Respects `prefers-reduced-motion`.**
-
-## Screenshots
-
-| Chat list | Chat | Profile | Chat Passcode |
-| :---: | :---: | :---: | :---: |
-| <img src="docs/screenshots/chat-list.png" width="180" /> | <img src="docs/screenshots/chat.png" width="180" /> | <img src="docs/screenshots/profile.png" width="180" /> | <img src="docs/screenshots/chat-passcode.png" width="180" /> |
-
-| Passcode settings | Locked chat list | Chat Locked |
-| :---: | :---: | :---: |
-| <img src="docs/screenshots/passcode-settings.png" width="180" /> | <img src="docs/screenshots/chat-list-locked.png" width="180" /> | <img src="docs/screenshots/chat-locked.png" width="180" /> |
-
-> Screenshots show the repository as-is, with placeholder artwork. See [Optional artwork](#optional-artwork) to use your own stickers, wallpaper and avatar.
-
-## Getting started
-
-**Requirements:** Node.js 20.19+ (22 recommended) and npm.
+You need Node.js 20.19 or newer.
 
 ```bash
-git clone https://github.com/khilolakhamid/telegram-chat-lock.git
-cd telegram-chat-lock
 npm install
-npm run dev
+npm run dev          # http://localhost:5173 — reloads on every change
+npm run build        # type check + production build → dist/
+npm run preview      # serve the production build
+npm test             # unit tests (Vitest)
+npm run typecheck    # TypeScript check
 ```
 
-Open http://localhost:5173. Try it out: tap **BOSS** → the name in the header → **more** → **Chat Passcode** → **Turn Chat Passcode On**.
+**Display modes**
+- **Frame** (desktop): the 393 × 852 pt screen in an iPhone frame, scaled to fit the window.
+- **Device** (phone): full screen.
 
-### Scripts
+The mode is chosen automatically from the window size.
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the dev server with hot reload |
-| `npm run build` | Type-check and build for production into `dist/` |
-| `npm run preview` | Serve the production build locally |
-| `npm run typecheck` | Run the TypeScript compiler |
-| `npm test` | Run unit tests with Vitest |
-| `npm run format` | Format the code with Prettier |
+**Try the feature:** tap **BOSS** → the name in the chat header → **more** → **Chat Passcode** →
+**Turn Chat Passcode On**, enter a code twice, then go back to the chat list and open the chat again.
 
-## Project structure
+## Screens
 
-```
-chatlock/
-├── .github/workflows/ci.yml   # Type-check, test and build on every push
-├── docs/screenshots/          # Images used in this README
-├── public/                    # Static files served as-is (favicon)
+| Screen | Route | What it shows |
+|---|---|---|
+| **Chats** | *(none)* | Chat list with a glass tab bar. With a passcode set, the last message is covered by an animated spoiler. |
+| **Chat** | `#chat` | Wallpaper, grouped message bubbles with animated emoji, a PDF attachment, progressive blur under the header and the composer. |
+| **Profile** | `#profile` | Avatar, name with emoji status, level badge, action buttons, the **Files** tab and the **more** menu. |
+| **Chat Passcode** | `#passcode` | Intro screen with an animated sticker and **Turn Chat Passcode On**. |
+| **Passcode setup** | `#passcode-setup` | Enter the code, re-enter it; a match confirms automatically, a mismatch shakes the dots and starts over. |
+| **Passcode settings** | `#passcode-settings` | Turn Chat Passcode Off, Change Passcode, the **Lock Chat** section (Auto-Lock, Unlock with Face ID). |
+| **Chat Locked** | `#chat-lock` | Animated sticker, title, dots and the number pad. The right code opens the chat. |
+
+Navigation is a small hash router (`src/hooks/useHashRoute.ts`). Screens slide like iOS navigation: a deeper
+screen slides in from the right, going back slides it out, and screens on the same level cross-fade
+(`src/components/PageTransition`).
+
+## Chat Passcode
+
+- **Setup.** The code has 6 digits. It is checked automatically after the last digit, with a short pause so the
+  last filled dot is visible. Re-entering a different code shakes the dots and returns to the first step.
+- **Lock.** While a passcode is set, every way into the chat or the profile — the chat list, the Back and Forward
+  buttons, a direct `#chat` link — shows **Chat Locked** first. Returning to the chat list locks the chat again.
+- **Wrong code.** The dots shake and the input resets.
+- **Input.** On-screen number pad (taps) or a physical keyboard: 0–9 and Backspace.
+- **Storage.** The passcode is kept in memory only and disappears on reload. This is a UI prototype, not a
+  security product.
+
+One hook drives both the setup and the lock screen: `usePasscodeInput` (fixed-length entry, auto-submit, shake),
+with `usePasscodeSetup` adding the two-step flow on top.
+
+## Spoiler
+
+The hidden preview in the chat list (`src/components/Spoiler`) copies Telegram's spoiler effect:
+
+- The real text stays in the page, invisible, and sets the size of the spoiler.
+- A `<canvas>` on top draws grey particles that drift in random directions and fade in and out.
+- Density, speed, particle size and lifetime were tuned against a screen recording of Telegram.
+- The canvas follows the device pixel ratio and the desktop frame scale, so the particles stay sharp.
+- `prefers-reduced-motion` draws one still frame.
+
+## Project layout
+
+```text
+telegram-chat-lock/
 ├── src/
-│   ├── assets/                # Images, icons, the demo PDF; local/ holds optional artwork
-│   ├── components/            # Reusable UI, one folder per component (TSX + CSS Module)
-│   │   └── icons/             # SVG icons as React components
-│   ├── data/                  # Demo content: contact, messages, menu items, screen copy
-│   ├── hooks/                 # Routing, passcode input, Lottie playback, layout helpers
-│   ├── pages/                 # Screens: chat list, chat, profile, passcode flow, lock screen
-│   ├── styles/                # Design tokens and global styles
-│   ├── types/                 # Shared TypeScript types and asset module declarations
-│   ├── utils/                 # Pure helpers: formatting, grouping, text parsing
-│   ├── App.tsx                # Routing, passcode state and screen composition
-│   └── main.tsx               # Entry point
-├── tests/                     # Vitest unit tests for src/utils
-├── index.html
-├── vite.config.ts
-└── tsconfig*.json
+│   ├── App.tsx                 routes, passcode state, lock guard
+│   ├── main.tsx                start-up
+│   ├── pages/                  Chats, Chat, Profile, Chat Passcode, setup, settings, Chat Locked
+│   ├── components/             bubbles, header, composer, glass surfaces, number pad, spoiler, transitions, …
+│   │   └── icons/              SVG icons as React components
+│   ├── hooks/                  routing, passcode input, Lottie playback, layout helpers
+│   ├── data/                   demo contact and messages, menu items, screen texts, optional assets
+│   ├── utils/                  formatting, message grouping, emoji tokens, middle truncation
+│   ├── styles/                 design tokens and global styles
+│   ├── types/                  shared types and asset module declarations
+│   └── assets/                 demo PDF and its preview, composer icon; local/ for optional artwork
+├── tests/                      Vitest unit tests for src/utils
+├── public/                     favicon
+├── .github/workflows/ci.yml    type check, tests and build on every push
+└── index.html, vite.config.ts, tsconfig*.json
 ```
 
-## How it works
+## Assets
 
-| Area | Implementation |
-| --- | --- |
-| Routing | `useHashRoute`: hash-based routes (`#chat`, `#profile`, `#passcode-settings`, …) with history support and no router dependency. |
-| Transitions | `PageTransition` keeps the outgoing screen mounted for the length of the animation; the direction comes from each route's depth in the navigation stack. |
-| Passcode | `usePasscodeInput` handles fixed-length entry, auto-submit and the shake animation. It powers both the setup flow (`usePasscodeSetup`) and the lock screen. The passcode lives in memory only — this is a UI prototype, not a security product. |
-| Spoiler | `Spoiler` keeps the hidden text in the DOM for sizing and draws twinkling particles on a `<canvas>` sized for the device pixel ratio. |
-| Animated emoji | TGS files are gzip-compressed Lottie JSON. `loadTgs` decompresses them with `DecompressionStream`, and `lottie-web` (light SVG player, lazy-loaded) plays them. |
-| Styling | CSS Modules plus design tokens in `src/styles/tokens.css`. Liquid Glass is built from `backdrop-filter` with layered translucent fills. |
+- `src/assets/documents/VERY_SECRET_WORK_DOCUMENT.pdf` and `src/assets/images/document-preview.png`: the owner's
+  own demo document.
+- `src/components/icons/*`: vectors from the owner's Figma mock-up.
+- **Not included:** the animated stickers and emoji (`.tgs`), the chat wallpaper, the avatar and the emoji status
+  are Telegram artwork and cannot be redistributed. The app looks for them in `src/assets/local/` and uses neutral
+  fallbacks without them: an initial on a gradient for the avatar, a green gradient for the wallpaper, Unicode
+  emoji for the animated ones. The expected file names are listed in
+  [`src/assets/local/README.md`](src/assets/local/README.md).
 
-## Optional artwork
+Animated stickers are TGS files (gzip-compressed Lottie JSON). They are unpacked in the browser with
+`DecompressionStream` (`src/utils/loadTgs.ts`) and played by `lottie-web` (light SVG player, loaded as a
+separate chunk).
 
-The original design uses Telegram artwork — animated stickers, the chat wallpaper and the contact avatar. These belong to their authors and **are not included** in this repository. The app picks them up automatically if you place files in [`src/assets/local/`](src/assets/local/README.md); without them it uses neutral fallbacks (initials avatar, gradient wallpaper, Unicode emoji).
+## Tests
 
-## Testing
-
-```bash
-npm test
-```
-
-Unit tests cover the formatting, grouping, emoji-parsing and truncation helpers in `src/utils`. CI runs the type-check, the tests and the production build on every push.
-
-## Disclaimer
-
-ChatLock is an independent design study. It is not affiliated with, endorsed by or connected to Telegram or Apple. Product names and visual references belong to their respective owners.
+`npm test` runs the unit tests in `tests/`: file size and date formatting, message grouping, emoji token parsing,
+middle truncation. GitHub Actions runs the type check, the tests and the production build on every push to `main`.
 
 ## License
 
