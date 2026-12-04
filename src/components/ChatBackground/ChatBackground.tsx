@@ -1,8 +1,8 @@
-import { localAsset } from '@/data/localAssets';
+import { telegramAsset } from '@/data/telegramAssets';
 import styles from './ChatBackground.module.css';
 
 /** Chat wallpaper: optional local image over a gradient fallback. */
-const wallpaper = localAsset('wallpaper.svg');
+const wallpaper = telegramAsset('wallpaper.svg');
 
 export function ChatBackground() {
   return (

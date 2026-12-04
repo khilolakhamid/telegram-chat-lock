@@ -1,9 +1,9 @@
-import { localAsset } from '@/data/localAssets';
+import { telegramAsset } from '@/data/telegramAssets';
 
 /** Chat Passcode intro screen copy. */
 export const chatPasscodeContent = {
   /** Animated sticker above the heading (optional local asset) */
-  sticker: localAsset('sticker-passcode.tgs'),
+  sticker: telegramAsset('sticker-passcode.tgs'),
   title: 'Chat Passcode',
   heading: 'Chat Passcode',
   description:
@@ -38,7 +38,7 @@ export const passcodeSettingsContent = {
 /** Copy of the screen shown before a protected chat opens. */
 export const chatLockedContent = {
   /** Animated sticker (optional local asset) */
-  sticker: localAsset('sticker-locked.tgs'),
+  sticker: telegramAsset('sticker-locked.tgs'),
   title: 'Chat Locked',
   description: 'Please enter your passcode to unlock and access this chat.',
 };

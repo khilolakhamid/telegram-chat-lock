@@ -1,14 +1,14 @@
 import documentPreview from '@/assets/images/document-preview.png';
 import secretDocument from '@/assets/documents/VERY_SECRET_WORK_DOCUMENT.pdf';
-import { localAsset } from '@/data/localAssets';
+import { telegramAsset } from '@/data/telegramAssets';
 import type { ChatPeer, Message } from '@/types/chat';
 
 export const peer: ChatPeer = {
   id: 'boss',
   title: 'BOSS',
   status: 'online',
-  avatarUrl: localAsset('avatar.png'),
-  emojiStatusUrl: localAsset('emoji-status.svg'),
+  avatarUrl: telegramAsset('avatar.png'),
+  emojiStatusUrl: telegramAsset('emoji-status.svg'),
   level: 3,
 };
 
