@@ -1,0 +1,11 @@
+.sticker {
+  flex: none;
+}
+
+.sticker :global(svg) {
+  display: block;
+}
+
+.loading {
+  visibility: hidden;
+}

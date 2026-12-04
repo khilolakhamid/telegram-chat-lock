@@ -1,0 +1,61 @@
+.composer {
+  position: absolute;
+  left: var(--composer-side-inset);
+  right: var(--composer-side-inset);
+  bottom: var(--composer-bottom);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--composer-gap);
+  height: var(--composer-height);
+  margin: 0;
+}
+
+.iconButton {
+  flex: none;
+  width: var(--composer-control-size);
+  height: var(--composer-height);
+}
+
+.icon {
+  width: 42px;
+  height: 42px;
+  color: var(--color-icon);
+}
+
+.field {
+  flex: 1;
+  display: flex !important;
+  align-items: center;
+  height: var(--composer-height);
+  min-width: 0;
+  padding: 0 10.3px 0 13.5px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: var(--font-size-body);
+  letter-spacing: var(--letter-spacing-body);
+}
+
+.input::placeholder {
+  color: var(--color-placeholder);
+  opacity: 1;
+}
+
+.stickerButton {
+  flex: none;
+  margin-left: 8px;
+}
+
+.stickerIcon {
+  width: 19.7px;
+  height: 19.7px;
+  opacity: 0.88;
+}

@@ -1,0 +1,44 @@
+.viewport {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 30%, #2c2c2e, #111113 70%);
+}
+
+.screen {
+  position: relative;
+  width: var(--screen-width);
+  height: var(--screen-height);
+  overflow: hidden;
+  border-radius: var(--screen-radius);
+  transform: scale(var(--fit-scale, 1));
+  box-shadow:
+    0 0 0 10px #0b0b0c,
+    0 0 0 11.5px #3a3a3c,
+    0 30px 80px rgba(0, 0, 0, 0.55);
+}
+
+/* Mobile devices: the screen fills the viewport */
+@media (max-width: 500px) {
+  .viewport {
+    background: none;
+  }
+
+  .screen {
+    width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+/*
+ * Each page is a backdrop root, so the blur under the header and the composer
+ * samples only pixels inside the screen and never the dark backdrop around
+ * the device (otherwise the rounded corners get dark smudges).
+ */
+.screen > * {
+  clip-path: inset(0);
+}

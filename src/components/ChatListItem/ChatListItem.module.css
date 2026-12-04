@@ -1,0 +1,87 @@
+/* Row height 79.33 pt; 60 pt avatar with a 16 pt inset */
+.item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  height: 79.33px;
+  padding: 12px 17.67px 0 16px;
+  text-align: left;
+  background: #ffffff;
+}
+
+.item:active {
+  background: #e5e5ea;
+}
+
+.item::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.33px;
+  background: var(--color-settings-separator);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  margin-left: 10px;
+  padding-top: 0;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 20px;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.31px;
+  color: var(--color-text-primary);
+}
+
+.emojiStatus {
+  width: 15px;
+  height: 15px;
+  margin-left: 7px;
+  margin-top: -1px;
+}
+
+.time {
+  position: relative;
+  top: 1.67px;
+  flex: none;
+  font-size: 14px;
+  letter-spacing: -0.15px;
+  color: var(--color-text-tertiary);
+}
+
+.preview {
+  margin-top: 0.83px;
+  font-size: 16px;
+  line-height: 21px;
+  letter-spacing: -0.31px;
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Preview of a locked chat: the same line hidden by a spoiler, slightly shorter than the row (as in Telegram) */
+.previewSpoiler {
+  width: calc(100% - 55px);
+  margin-top: 0.83px;
+  font-size: 16px;
+  line-height: 21px;
+  letter-spacing: -0.31px;
+}

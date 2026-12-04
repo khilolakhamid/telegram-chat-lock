@@ -1,0 +1,16 @@
+.background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  /* shown as is when the optional wallpaper image is missing */
+  background: linear-gradient(160deg, #b7cf9a 0%, var(--color-wallpaper-base) 55%, #6f9e73 100%);
+}
+
+.wallpaper {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  user-select: none;
+}

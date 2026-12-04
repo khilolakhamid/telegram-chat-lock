@@ -1,0 +1,78 @@
+.page {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.header {
+  position: absolute;
+  inset: var(--header-top) 0 auto;
+  height: var(--header-control-size);
+  z-index: 20;
+}
+
+.edit {
+  position: absolute;
+  left: 15.33px;
+  width: 55.67px;
+  height: var(--header-control-size);
+  font-size: 17px;
+  letter-spacing: -0.43px;
+  color: var(--color-text-primary);
+}
+
+.title {
+  position: absolute;
+  left: 178px;
+  margin: 0;
+  font-size: 17px;
+  line-height: var(--header-control-size);
+  font-weight: 600;
+  letter-spacing: -0.43px;
+}
+
+.story {
+  position: absolute;
+  left: 276.33px;
+  width: var(--header-control-size);
+  height: var(--header-control-size);
+}
+
+.storyIcon {
+  width: 19.33px;
+  height: 19.33px;
+  color: var(--color-text-primary);
+}
+
+.compose {
+  position: absolute;
+  left: 333px;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: var(--header-control-size);
+  height: var(--header-control-size);
+  border-radius: 50%;
+  background: var(--color-accent-profile);
+  color: #ffffff;
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.12),
+    inset 0 0 0 0.75px rgba(255, 255, 255, 0.35);
+}
+
+.compose:active {
+  filter: brightness(0.92);
+}
+
+.composeIcon {
+  width: 19.33px;
+  height: 19.33px;
+}
+
+.list {
+  position: absolute;
+  top: 117px;
+  left: 0;
+  right: 0;
+}

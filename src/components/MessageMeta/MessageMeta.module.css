@@ -1,0 +1,23 @@
+.meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: var(--font-size-meta);
+  line-height: 14px;
+  letter-spacing: 0.1px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.incoming {
+  color: var(--color-meta-incoming) !important;
+}
+
+.outgoing {
+  color: var(--color-meta-outgoing) !important;
+}
+
+.checks {
+  width: 15px;
+  height: 8.4px;
+}

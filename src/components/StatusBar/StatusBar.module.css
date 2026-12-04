@@ -1,0 +1,30 @@
+/* Geometry from the Figma mockup: time anchored left, indicators anchored right. */
+.statusBar {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 54px;
+  z-index: 30;
+  color: var(--color-icon);
+  pointer-events: none;
+}
+
+.time {
+  position: absolute;
+  left: 52.83px;
+  top: 26.72px;
+  width: 33.33px;
+  height: 12.58px;
+}
+
+.indicators {
+  position: absolute;
+  right: 31.16px;
+  top: 26px;
+  width: 77.67px;
+  height: 13.23px;
+}
+
+/* White variant for dark or coloured backgrounds */
+.light {
+  color: #ffffff;
+}

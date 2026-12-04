@@ -1,0 +1,30 @@
+.content {
+  position: relative;
+  padding: 5.4px 11.3px 5.6px 10.67px;
+}
+
+.text {
+  margin: 0;
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.metaSpacer {
+  display: inline-block;
+  width: 44px;
+  height: 1px;
+}
+
+.metaSpacer.outgoing {
+  width: 64px;
+}
+
+.meta {
+  position: absolute;
+  right: 11.3px;
+  bottom: 4.5px;
+}
+

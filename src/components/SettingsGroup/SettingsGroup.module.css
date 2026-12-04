@@ -1,0 +1,93 @@
+/* Geometry from the reference: 361 pt wide card, 52 pt rows, 26 pt radius */
+.group {
+  display: flow-root; /* prevents margin collapsing between the footer and the next section */
+}
+
+.group + .group {
+  margin-top: 34.16px;
+}
+
+.header {
+  margin: 0 0 5px 32.33px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: -0.08px;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.card {
+  margin: 0 16.33px 0 16px;
+  border-radius: 26px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 52px;
+  padding: 0 15.33px 0 16.67px;
+  font-size: 17px;
+  letter-spacing: -0.43px;
+  text-align: left;
+  color: var(--color-text-primary);
+}
+
+/* separator inset by 16 pt on both sides */
+.row + .row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 15.67px;
+  height: 0.33px;
+  background: var(--color-settings-separator);
+}
+
+button.row:active {
+  background: #e5e5ea;
+}
+
+.action {
+  color: var(--color-accent-profile);
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+}
+
+.value {
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+}
+
+.chevron {
+  flex: none;
+  width: 7px;
+  height: 12px;
+  margin-left: 12.33px;
+  margin-right: -0.67px;
+  color: var(--color-settings-chevron);
+}
+
+.footer {
+  margin: 7.5px 32px 0 31.67px;
+  font-size: 13px;
+  line-height: 16px;
+  letter-spacing: -0.2px;
+  color: var(--color-text-muted);
+}
+
+.footer + .footer {
+  margin-top: 16px;
+}
+
+/* a section after a footer starts lower than after a card */
+.footer:last-child {
+  margin-bottom: 6.71px;
+}

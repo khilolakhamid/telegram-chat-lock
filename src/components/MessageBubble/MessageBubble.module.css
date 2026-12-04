@@ -1,0 +1,75 @@
+.row {
+  display: flex;
+  padding: 0 var(--bubble-side-inset);
+}
+
+.row + .row {
+  margin-top: var(--bubble-group-gap);
+}
+
+.row + .row.groupStart {
+  margin-top: 8px;
+}
+
+.row.outgoing {
+  justify-content: flex-end;
+}
+
+.bubble {
+  position: relative;
+  max-width: var(--bubble-max-width);
+  border-radius: var(--bubble-radius);
+}
+
+.bubble.incoming {
+  background: var(--color-bubble-incoming);
+  color: var(--color-bubble-incoming);
+}
+
+.bubble.outgoing {
+  background: var(--color-bubble-outgoing);
+  color: var(--color-bubble-outgoing);
+}
+
+/* Grouping: inner corners on the sender’s side get a smaller radius */
+.incoming.first {
+  border-bottom-left-radius: var(--bubble-radius-grouped);
+}
+.incoming.middle {
+  border-top-left-radius: var(--bubble-radius-grouped);
+  border-bottom-left-radius: var(--bubble-radius-grouped);
+}
+.incoming.last {
+  border-top-left-radius: var(--bubble-radius-grouped);
+}
+.outgoing.first {
+  border-bottom-right-radius: var(--bubble-radius-grouped);
+}
+.outgoing.middle {
+  border-top-right-radius: var(--bubble-radius-grouped);
+  border-bottom-right-radius: var(--bubble-radius-grouped);
+}
+.outgoing.last {
+  border-top-right-radius: var(--bubble-radius-grouped);
+}
+
+.tail {
+  position: absolute;
+  bottom: 0.14px;
+  width: 13.03px;
+  height: 17.07px;
+  pointer-events: none;
+}
+
+.incoming .tail {
+  left: -5.62px;
+}
+
+.outgoing .tail {
+  right: -5.62px;
+  transform: scaleX(-1);
+}
+
+.bubble > :not(.tail) {
+  color: var(--color-text-primary);
+}

@@ -1,0 +1,83 @@
+/*
+ * Design tokens measured from the reference screenshots (1179×2556 @3x → 393×852 pt)
+ * and the Figma mockup. 1 CSS px = 1 iOS pt.
+ */
+:root {
+  /* ── Typography ─────────────────────────────────────────── */
+  --font-family-text: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro', Inter, 'Helvetica Neue', Roboto,
+    Arial, sans-serif;
+  --font-family-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro', Inter, 'Helvetica Neue',
+    Roboto, Arial, sans-serif;
+
+  --font-size-body: 17px;
+  --line-height-body: 22.67px;
+  --letter-spacing-body: -0.43px;
+  --font-size-subhead: 15px;
+  --font-size-meta: 12px;
+
+  /* ── Colors ─────────────────────────────────────────────── */
+  --color-text-primary: #000000;
+  --color-text-secondary: #999999;
+  --color-text-tertiary: #8e8e92;
+  --color-accent: #3b86f6;
+  --color-accent-profile: #3b86f7;
+  --color-link: #3d89e8;
+  --color-verified: #008bff;
+  --color-meta-incoming: #7a818b;
+  --color-meta-outgoing: #5fa95a;
+
+  --color-bubble-incoming: #ffffff;
+  --color-bubble-outgoing: #effedd;
+
+  --color-service-bubble: rgb(128 164 92);
+  --color-service-text: #ffffff;
+
+  --color-icon: #000000;
+  --color-placeholder: rgba(0, 0, 0, 0.4);
+
+  --color-wallpaper-base: #92b788;
+  --color-profile-bg: #efeff3;
+
+  --color-text-muted: #6d6d71;
+  --color-keypad-bg: #e2e3e7;
+  --color-keypad-pressed: #c4c6cc;
+  --color-settings-separator: #c8c7cb;
+  --color-settings-chevron: #bab9bd;
+  --color-toggle-off: #c5c5c7;
+  --color-toggle-on: #65c466;
+  --color-tab-inactive: #1a1a1a;
+  --color-tab-active-bg: #ececec;
+  --color-destructive: #eb4d3d;
+  --color-menu-separator: #d6d6da;
+  --color-profile-top: #fbfbfd;
+
+  /* ── Liquid glass ───────────────────────────────────────── */
+  --glass-fill: rgba(255, 255, 255, 0.6);
+  --glass-blur: 12px;
+  --glass-saturate: 1.5;
+  --glass-border: rgba(255, 255, 255, 0.55);
+  --glass-edge: rgba(40, 70, 40, 0.18);
+  --glass-shadow: 0 8px 40px rgba(0, 0, 0, 0.12);
+
+  /* ── Geometry ───────────────────────────────────────────── */
+  --screen-width: 393px;
+  --screen-height: 852px;
+  --screen-radius: 55px;
+
+  --header-top: 64px;
+  --header-control-size: 44px;
+  --header-side-inset: 16px;
+  --header-title-inset: 107px;
+
+  --composer-bottom: 28.33px;
+  --composer-side-inset: 25.5px;
+  --composer-gap: 5.5px;
+  --composer-control-size: 40.5px;
+  --composer-height: 40px;
+
+  --bubble-radius: 18px;
+  --bubble-radius-grouped: 6px;
+  --bubble-side-inset: 10px;
+  --bubble-group-gap: 2.33px;
+  --bubble-max-width: 339.67px;
+}
