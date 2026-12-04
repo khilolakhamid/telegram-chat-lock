@@ -4,8 +4,8 @@ An interactive web prototype of a **Chat Passcode** feature for Telegram on iPho
 with its own 6-digit code, and its last message is hidden in the chat list until the chat is unlocked.
 
 > **This is a demonstration interface, not the official Telegram app.** It is not affiliated with or endorsed by
-> Telegram. It only imitates the look of Telegram for iOS 26 (Liquid Glass) so the feature can be judged in a
-> realistic setting. No files or code from the Telegram app are included (see [Assets](#assets)).
+> Telegram. It imitates the look of Telegram for iOS 26 (Liquid Glass) so the feature can be judged in a realistic
+> setting. Some materials (stickers, wallpaper, avatar) are taken from the real Telegram app — see [Assets](#assets).
 
 The screens are built at 1 : 1 scale from @3x reference screenshots: 393 × 852 pt, where 1 CSS px = 1 pt.
 
@@ -82,11 +82,11 @@ telegram-chat-lock/
 │   ├── components/             bubbles, header, composer, glass surfaces, number pad, spoiler, transitions, …
 │   │   └── icons/              SVG icons as React components
 │   ├── hooks/                  routing, passcode input, Lottie playback, layout helpers
-│   ├── data/                   demo contact and messages, menu items, screen texts, optional assets
+│   ├── data/                   demo contact and messages, menu items, screen texts, Telegram assets
 │   ├── utils/                  formatting, message grouping, emoji tokens, middle truncation
 │   ├── styles/                 design tokens and global styles
 │   ├── types/                  shared types and asset module declarations
-│   └── assets/                 demo PDF and its preview, composer icon; local/ for optional artwork
+│   └── assets/                 demo PDF and its preview, composer icon; telegram/ for Telegram artwork
 ├── tests/                      Vitest unit tests for src/utils
 ├── public/                     favicon
 ├── .github/workflows/ci.yml    type check, tests and build on every push
@@ -95,14 +95,14 @@ telegram-chat-lock/
 
 ## Assets
 
+- `src/assets/telegram/`: material taken from the real Telegram app — the animated stickers and emoji
+  (`sticker-passcode.tgs`, `sticker-locked.tgs`, `emoji-hey.tgs`, `emoji-shush.tgs`), the chat wallpaper
+  (`wallpaper.svg`), the avatar (`avatar.png`) and the emoji status (`emoji-status.svg`). These files belong to
+  Telegram and their authors and are used here only to demonstrate the feature. If a file is removed, the app
+  falls back to a neutral placeholder (an initial on a gradient, a green gradient, a Unicode emoji).
 - `src/assets/documents/VERY_SECRET_WORK_DOCUMENT.pdf` and `src/assets/images/document-preview.png`: the owner's
   own demo document.
 - `src/components/icons/*`: vectors from the owner's Figma mock-up.
-- **Not included:** the animated stickers and emoji (`.tgs`), the chat wallpaper, the avatar and the emoji status
-  are Telegram artwork and cannot be redistributed. The app looks for them in `src/assets/local/` and uses neutral
-  fallbacks without them: an initial on a gradient for the avatar, a green gradient for the wallpaper, Unicode
-  emoji for the animated ones. The expected file names are listed in
-  [`src/assets/local/README.md`](src/assets/local/README.md).
 
 Animated stickers are TGS files (gzip-compressed Lottie JSON). They are unpacked in the browser with
 `DecompressionStream` (`src/utils/loadTgs.ts`) and played by `lottie-web` (light SVG player, loaded as a

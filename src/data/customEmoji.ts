@@ -1,4 +1,4 @@
-import { localAsset } from '@/data/localAssets';
+import { telegramAsset } from '@/data/telegramAssets';
 
 export interface CustomEmoji {
   /** URL of the `.tgs` animation; without it the Unicode label is shown instead */
@@ -12,6 +12,6 @@ export interface CustomEmoji {
  * e.g. `Hey! :emoji-hey:`.
  */
 export const customEmoji: Record<string, CustomEmoji> = {
-  'emoji-hey': { src: localAsset('emoji-hey.tgs'), label: '👋' },
-  'emoji-shush': { src: localAsset('emoji-shush.tgs'), label: '🤫' },
+  'emoji-hey': { src: telegramAsset('emoji-hey.tgs'), label: '👋' },
+  'emoji-shush': { src: telegramAsset('emoji-shush.tgs'), label: '🤫' },
 };
